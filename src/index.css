@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0914;
+  --color-indigo-night: #171329;
+  --color-indigo-surface: #1F1937;
+  --color-champagne: #D8BD83;
+  --color-champagne-muted: #A9915E;
+  --color-lavender: #B8A5D6;
+  --color-pearl: #F5F0EA;
+  --font-display: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  --font-crest: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0B0914;
+    color: #F5F0EA;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #171329 0%, #0B0914 68%);
+    min-height: 100vh;
+  }
+}
+
+/* 3D Card Flip Mechanics */
+.tarot-perspective {
+  perspective: 1200px;
+}
+
+.tarot-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Subtle celestial star twinkle */
+@keyframes moonTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.95); }
+  50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+@keyframes dustFloat {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+  50% { transform: translateY(-14px) translateX(6px); opacity: 0.65; }
+}
+
+@keyframes shuffleFan {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-18px) rotate(-5deg); }
+  50% { transform: translateX(18px) rotate(5deg); }
+  75% { transform: translateX(-8px) rotate(-2deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.animate-twinkle {
+  animation: moonTwinkle 5s ease-in-out infinite;
+}
+
+.animate-dust {
+  animation: dustFloat 7s ease-in-out infinite;
+}
+
+.animate-shuffle-card {
+  animation: shuffleFan 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-dust,
+  .animate-shuffle-card {
+    animation: none !important;
+  }
+  .tarot-flip-inner {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 189, 131, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 189, 131, 0.5);
+}

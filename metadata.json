@@ -1,0 +1,6 @@
+{
+  "name": "THE MOONLIGHT TAROT",
+  "description": "Listen to the whispers of the universe. Trải nghiệm xem bài Tarot cao cấp theo phong cách huyền bí, chiêm nghiệm và chữa lành.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
